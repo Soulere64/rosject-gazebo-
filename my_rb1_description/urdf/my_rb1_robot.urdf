@@ -45,9 +45,13 @@
         </collision>
 
 	<!-- inertial formula: ixx=iyy=(1/12)*m*(3r²+h²) ; izz=(1/2)*m*r²  -->
-<inertia ixx="0.5434" ixy="0.0" ixz="0.0"
-                     iyy="0.5434" iyz="0.0"
-                     izz="0.7344"/>
+
+	<inertial>
+		<mass value="10.0"/>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<inertia ixx="0.5434" ixy="0.0" ixz="0.0"
+		         iyy="0.5434" iyz="0.0"
+		         izz="0.7344"/>
         </inertial>
     </link>
 
@@ -59,7 +63,7 @@
 		<geometry>
 			<cylinder radius="0.025" length="0.04"/>
 		</geometry>
-		<material name="gray"/>
+		<material name="red"/>
 	</visual>
 
 
@@ -83,7 +87,7 @@
     
     <joint name="base_link_left_wheel_joint" type="continuous">
 	<axis xyz="0 1 0"/>
-	<origin xyz="0.0 -0.2 -0.15" rpy="0 0 0"/>
+	<origin xyz="0.0 -0.25 -0.15" rpy="0 0 0"/>
 	<parent link="base_link"/>
 	<child link="left_wheel"/>
     </joint>
@@ -118,7 +122,7 @@
     
     <joint name="base_link_right_wheel_joint" type="continuous">
 	<axis xyz="0 1 0"/>
-	<origin xyz="0.0 0.2 -0.15" rpy="0 0 0"/>
+	<origin xyz="0.0 0.25 -0.15" rpy="0 0 0"/>
 	<parent link="base_link"/>
 	<child link="right_wheel"/>
     </joint>
@@ -143,7 +147,7 @@
 	<inertial>
 		<mass value="0.1"/>
 		<origin xyz="0 0 0" rpy="0 0 0"/>
-		<!-- Sphère : ixx=iyy=izz=(2/5)*m*r² -
+		<!-- Sphère : ixx=iyy=izz=(2/5)*m*r -->
 		<!-- m=0.1 kg, r=0.025 m -->
 		<inertia ixx="0.000025" ixy="0.0" ixz="0.0"
 		         iyy="0.000025" iyz="0.0"
@@ -175,7 +179,7 @@
 			<sphere radius="0.025"/>
 		</geometry>
 	</collision>
-	<!-- ixx = iyy = izz = (2/5)*m*r� -->
+	<!-- ixx = iyy = izz = (2/5)*m*r-->
 	<inertial>
 		<mass value="0.1"/>
 		<origin xyz="0 0 0" rpy="0 0 0"/>
@@ -199,7 +203,7 @@
     </link>
 
     <!-- Joint connecting base_link and front_laser -->
-    <!-- TO DO: Set correct joint type -->
+  
     <joint name="base_link_front_laser_joint" type="fixed">
 	<origin xyz="0.25 0.0 0.075" rpy="3.14159 0 0"/>
 	<parent link="base_link"/>
