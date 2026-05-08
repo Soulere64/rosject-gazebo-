@@ -64,7 +64,7 @@ def generate_launch_description():
             "/cmd_vel" + "@geometry_msgs/msg/Twist" + "@ignition.msgs.Twist",
             "/tf" + "@tf2_msgs/msg/TFMessage" + "[ignition.msgs.Pose_V",
             "/odom" + "@nav_msgs/msg/Odometry" + "[ignition.msgs.Odometry",
-            "/laser/scan" + "@sensor_msgs/msg/LaserScan" + "[ignition.msgs.LaserScan",
+            "/scan" + "@sensor_msgs/msg/LaserScan" + "[ignition.msgs.LaserScan",
             "/imu" + "@sensor_msgs/msg/Imu" + "[ignition.msgs.IMU",
         ],
         remappings=[
